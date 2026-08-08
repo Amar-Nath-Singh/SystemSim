@@ -1,0 +1,299 @@
+Internet / Distributed System
+│
+├── 1. Client Layer
+│   ├── Web Browser
+│   │   ├── Chrome
+│   │   ├── Firefox
+│   │   ├── Safari
+│   │   ├── Edge
+│   │   └── Brave
+│   │
+│   ├── Mobile Apps
+│   │   ├── Android
+│   │   ├── iOS
+│   │   └── Flutter
+│   │
+│   ├── Desktop Apps
+│   ├── IoT Devices
+│   ├── Smart TVs
+│   ├── CLI Clients
+│   └── SDK Clients
+│
+├── 2. DNS Layer
+│   ├── Recursive Resolver
+│   │   ├── Google DNS
+│   │   ├── Cloudflare DNS
+│   │   ├── Quad9
+│   │   └── OpenDNS
+│   │
+│   ├── Authoritative DNS
+│   │   ├── Route53
+│   │   ├── Cloudflare DNS
+│   │   ├── NS1
+│   │   ├── PowerDNS
+│   │   └── BIND
+│   │
+│   └── GeoDNS
+│
+├── 3. CDN / Edge Layer
+│   ├── CDN
+│   │   ├── Cloudflare
+│   │   ├── Akamai
+│   │   ├── Fastly
+│   │   ├── CloudFront
+│   │   ├── BunnyCDN
+│   │   ├── CDN77
+│   │   ├── GCore
+│   │   ├── StackPath
+│   │   ├── KeyCDN
+│   │   └── Tencent CDN
+│   │
+│   ├── Edge Compute
+│   │   ├── Cloudflare Workers
+│   │   ├── Fastly Compute@Edge
+│   │   ├── Lambda@Edge
+│   │   ├── Vercel Edge
+│   │   └── Netlify Edge
+│   │
+│   └── Edge Cache
+│       ├── Varnish
+│       ├── Squid
+│       ├── ATS
+│       └── NGINX Cache
+│
+├── 4. Network Layer
+│   ├── Reverse Proxy
+│   │   ├── NGINX
+│   │   ├── Envoy
+│   │   ├── HAProxy
+│   │   ├── Traefik
+│   │   └── Apache HTTPD
+│   │
+│   ├── API Gateway
+│   │   ├── Kong
+│   │   ├── Apigee
+│   │   ├── AWS API Gateway
+│   │   ├── Azure API Management
+│   │   ├── Ambassador
+│   │   ├── KrakenD
+│   │   ├── Gloo
+│   │   └── Tyk
+│   │
+│   ├── Load Balancer
+│   │   ├── AWS ALB
+│   │   ├── AWS NLB
+│   │   ├── AWS GWLB
+│   │   ├── Azure Load Balancer
+│   │   ├── Azure App Gateway
+│   │   ├── Google Load Balancer
+│   │   ├── F5 BIG-IP
+│   │   ├── Citrix ADC
+│   │   ├── HAProxy
+│   │   ├── LVS
+│   │   ├── Envoy
+│   │   └── Traefik
+│   │
+│   ├── WAF
+│   │   ├── Cloudflare WAF
+│   │   ├── AWS WAF
+│   │   ├── Imperva
+│   │   ├── F5 ASM
+│   │   └── ModSecurity
+│   │
+│   └── Rate Limiter
+│       ├── Kong
+│       ├── Envoy
+│       ├── NGINX
+│       ├── Bucket4j
+│       ├── Resilience4j
+│       └── Redis-based
+│
+├── 5. Compute Layer
+│   ├── Virtual Machines
+│   │   ├── EC2
+│   │   ├── Azure VM
+│   │   ├── GCE
+│   │   ├── VMware
+│   │   ├── Hyper-V
+│   │   └── KVM
+│   │
+│   ├── Containers
+│   │   ├── Docker
+│   │   ├── containerd
+│   │   ├── CRI-O
+│   │   └── Podman
+│   │
+│   ├── Container Orchestration
+│   │   ├── Kubernetes
+│   │   ├── OpenShift
+│   │   ├── Rancher
+│   │   ├── Nomad
+│   │   ├── Docker Swarm
+│   │   └── Mesos
+│   │
+│   ├── Serverless
+│   │   ├── AWS Lambda
+│   │   ├── Azure Functions
+│   │   ├── Google Cloud Functions
+│   │   ├── OpenFaaS
+│   │   ├── Knative
+│   │   ├── Fission
+│   │   └── OpenWhisk
+│   │
+│   └── Application Servers
+│       ├── Spring Boot
+│       ├── ASP.NET
+│       ├── Express
+│       ├── FastAPI
+│       ├── Django
+│       ├── Flask
+│       ├── Go Fiber
+│       ├── Gin
+│       ├── Laravel
+│       └── Quarkus
+│
+├── 6. Storage Layer
+│   ├── Block Storage
+│   ├── File Storage
+│   ├── Object Storage
+│   │   ├── Amazon S3
+│   │   ├── Azure Blob
+│   │   ├── Google Cloud Storage
+│   │   ├── MinIO
+│   │   └── Ceph
+│   │
+│   ├── Relational DB
+│   │   ├── PostgreSQL
+│   │   ├── MySQL
+│   │   ├── MariaDB
+│   │   ├── Oracle
+│   │   ├── SQL Server
+│   │   ├── Db2
+│   │   └── SQLite
+│   │
+│   ├── NoSQL
+│   │   ├── MongoDB
+│   │   ├── Cassandra
+│   │   ├── DynamoDB
+│   │   ├── Couchbase
+│   │   ├── HBase
+│   │   └── Cosmos DB
+│   │
+│   ├── Graph DB
+│   │   ├── Neo4j
+│   │   ├── JanusGraph
+│   │   └── TigerGraph
+│   │
+│   ├── Time Series DB
+│   │   ├── InfluxDB
+│   │   ├── TimescaleDB
+│   │   ├── VictoriaMetrics
+│   │   └── OpenTSDB
+│   │
+│   └── Cache
+│       ├── Redis
+│       ├── Memcached
+│       ├── Hazelcast
+│       ├── Ignite
+│       └── Aerospike
+│
+├── 7. Messaging Layer
+│   ├── Event Streaming
+│   │   ├── Kafka
+│   │   ├── Pulsar
+│   │   ├── Redpanda
+│   │   ├── Kinesis
+│   │   └── Event Hubs
+│   │
+│   ├── Message Queue
+│   │   ├── RabbitMQ
+│   │   ├── ActiveMQ
+│   │   ├── Artemis
+│   │   ├── SQS
+│   │   ├── IronMQ
+│   │   └── Beanstalkd
+│   │
+│   └── Pub/Sub
+│       ├── Google Pub/Sub
+│       ├── SNS
+│       ├── NATS
+│       ├── Redis Streams
+│       └── MQTT
+│
+├── 8. Service Mesh
+│   ├── Istio
+│   ├── Linkerd
+│   ├── Kuma
+│   ├── Consul Connect
+│   ├── Open Service Mesh
+│   └── Cilium Service Mesh
+│
+├── 9. Security Layer
+│   ├── IAM
+│   ├── OAuth
+│   ├── OpenID Connect
+│   ├── LDAP
+│   ├── Keycloak
+│   ├── Okta
+│   ├── Auth0
+│   ├── AWS IAM
+│   ├── Azure AD
+│   └── Google IAM
+│
+├── 10. Observability
+│   ├── Metrics
+│   │   ├── Prometheus
+│   │   ├── Datadog
+│   │   ├── CloudWatch
+│   │   ├── Grafana Cloud
+│   │   └── New Relic
+│   │
+│   ├── Logging
+│   │   ├── ELK
+│   │   ├── Loki
+│   │   ├── Splunk
+│   │   ├── Fluentd
+│   │   └── Vector
+│   │
+│   ├── Tracing
+│   │   ├── Jaeger
+│   │   ├── Zipkin
+│   │   ├── Tempo
+│   │   └── OpenTelemetry
+│   │
+│   └── Alerting
+│       ├── Alertmanager
+│       ├── PagerDuty
+│       ├── Opsgenie
+│       └── VictorOps
+│
+├── 11. Resilience
+│   ├── Circuit Breaker
+│   │   ├── Resilience4j
+│   │   ├── Hystrix
+│   │   ├── Polly
+│   │   ├── Sentinel
+│   │   └── Istio
+│   │
+│   ├── Retry
+│   ├── Bulkhead
+│   ├── Timeout
+│   ├── Fallback
+│   └── Chaos Engineering
+│       ├── Chaos Mesh
+│       ├── Litmus
+│       ├── Gremlin
+│       └── Chaos Monkey
+│
+└── 12. DevOps & CI/CD
+    ├── GitHub Actions
+    ├── GitLab CI
+    ├── Jenkins
+    ├── CircleCI
+    ├── ArgoCD
+    ├── FluxCD
+    ├── Terraform
+    ├── Pulumi
+    ├── Ansible
+    ├── Helm
+    └── Kustomize
