@@ -4,26 +4,48 @@ from scipy.integrate import solve_ivp
 from scipy.special import expit
 
 class ServerDynamicsSimulator:
-    def __init__(self, mu_0=1500.0, M_total=1024.0, M_base=500.0, mu_rx_max=1500.0, mu_tx_max_mb=120.0, IOPS_max=2500.0):
+    def __init__(self,
+                 # --- c5.2xlarge Base Hardware Specs ---
+                 mu_0=8000.0,              # 8 vCPUs @ ~1000 req/s per vCPU
+                 M_total=16384.0,          # 16 GB RAM
+                 M_base=2048.0,            # 2 GB OS/Agent overhead
+                 mu_rx_max_reqs=15000.0,   # Max RX admit rate (req/s)
+                 mu_tx_max_mb=1250.0,      # 10 Gbps Network TX (MB/s)
+                 IOPS_max=5000.0,          # EBS gp3 provisioned IOPS
+                 
+                 # --- Degradation & System Limits ---
+                 tau_c=0.05,               # CPU recovery time constant (s)
+                 alpha_1=0.00005,           # Network queue CPU penalty
+                 beta_1=1.1,
+                 alpha_2=0.00003,           # Disk queue CPU penalty
+                 beta_2=1.1,
+                 alpha_3=1000.0,           # OOM Memory penalty
+                 tau_m=2.0,                # Memory cleanup time (s)
+                 M_page_cache=0.5,         # MB cached per IO queued
+                 tcp_queue_limit=20000.0   # Network queue size before TCP drops
+                ):
+        
+        # Hardware Parameters
         self.mu_0 = mu_0
         self.M_total = M_total
         self.M_base = M_base
-        self.mu_rx_max = mu_rx_max
+        self.mu_rx_max = mu_rx_max_reqs
         self.mu_tx_max_bytes = mu_tx_max_mb * 1024 * 1024
         self.IOPS_max = IOPS_max
         
-        self.tau_c = 0.05
-        self.alpha_1, self.beta_1 = 0.0008, 1.1
-        self.alpha_2, self.beta_2 = 0.0005, 1.1
-        self.alpha_3 = 1000.0
-        self.tau_m = 0.10
-        self.M_page_cache = 0.05
+        # System Limits & Degradation
+        self.tau_c = tau_c
+        self.alpha_1, self.beta_1 = alpha_1, beta_1
+        self.alpha_2, self.beta_2 = alpha_2, beta_2
+        self.alpha_3 = alpha_3
+        self.tau_m = tau_m
+        self.M_page_cache = M_page_cache
+        self.tcp_queue_limit = tcp_queue_limit
         
         self.requests = {}
         self.reset_state()
 
     def reset_state(self):
-        """Resets the simulation time and state vectors."""
         self.t = 0.0
         self.Q_net = 0.0
         self.mu_eff = self.mu_0
@@ -40,10 +62,13 @@ class ServerDynamicsSimulator:
     def deregister_request_type(self, name):
         if name in self.requests: del self.requests[name]
 
-    def update_hardware(self, mu_0=None, M_total=None, M_base=None):
+    def update_hardware(self, mu_0=None, M_total=None, M_base=None, mu_rx_max_reqs=None, mu_tx_max_mb=None, IOPS_max=None):
         if mu_0 is not None: self.mu_0 = mu_0
         if M_total is not None: self.M_total = M_total
         if M_base is not None: self.M_base = M_base
+        if mu_rx_max_reqs is not None: self.mu_rx_max = mu_rx_max_reqs
+        if mu_tx_max_mb is not None: self.mu_tx_max_bytes = mu_tx_max_mb * 1024 * 1024
+        if IOPS_max is not None: self.IOPS_max = IOPS_max
 
     def _get_traffic_mix(self, t):
         names = list(self.requests.keys())
@@ -65,13 +90,13 @@ class ServerDynamicsSimulator:
         Q_net, mu_eff, Q_io, Q_tx, M = y
         (R_total, _, _, w_cpu_eff, N_ops_eff, S_tx_eff, M_in_eff, M_exec_eff) = self._get_traffic_mix(t)
         
-        net_admit_factor = expit(-0.01 * (Q_net - 5000.0))
+        # Using parameterized tcp_queue_limit instead of hardcoded 5000
+        net_admit_factor = expit(-0.01 * (Q_net - self.tcp_queue_limit))
         r_admitted = self._smin(R_total, self.mu_rx_max) * net_admit_factor
         
         p_cpu_capacity = mu_eff / w_cpu_eff
         net_gate = expit(200.0 * (Q_net - 0.01))
         p_cpu = self._smin(Q_net + r_admitted, p_cpu_capacity) * net_gate
-        
         dQ_net_dt = r_admitted - p_cpu + 10.0 * self._smax(0.0, -Q_net)
         
         iops_gen = p_cpu * N_ops_eff
@@ -88,8 +113,7 @@ class ServerDynamicsSimulator:
         
         mem_sat = expit(20.0 * (M - 0.9 * self.M_total))
         mem_net = self._smax(0.0, Q_net) * M_in_eff
-        active_cpu_items = p_cpu * (w_cpu_eff / max(mu_eff, 1.0))
-        mem_exec = active_cpu_items * M_exec_eff
+        mem_exec = p_cpu * M_exec_eff
         mem_io = self._smax(0.0, Q_io) * self.M_page_cache
         mem_tx = self._smax(0.0, Q_tx) * S_tx_eff
         
@@ -108,7 +132,7 @@ class ServerDynamicsSimulator:
         Q_net, mu_eff, Q_io, Q_tx, M = y
         R_total, lambdas, names, w_cpu_eff, N_ops_eff, S_tx_eff, M_in_eff, M_exec_eff = self._get_traffic_mix(t)
         
-        net_admit_factor = expit(-0.01 * (Q_net - 5000.0))
+        net_admit_factor = expit(-0.01 * (Q_net - self.tcp_queue_limit))
         r_admitted = self._smin(R_total, self.mu_rx_max) * net_admit_factor
         tcp_drops = max(0.0, R_total - r_admitted)
         
@@ -152,7 +176,6 @@ class ServerDynamicsSimulator:
         }
 
     def run(self, t_end, dt=0.05):
-        """Generator that yields state. Does NOT store history."""
         while self.t < t_end:
             current_metrics = self._compute_metrics(self.t, [self.Q_net, self.mu_eff, self.Q_io, self.Q_tx, self.M])
             yield current_metrics
